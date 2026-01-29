@@ -1,0 +1,81 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #1a1a1a;
+    --accent-color: #2563eb;
+    --secondary-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #f1f5f9;
+    --secondary-bg: #1e293b;
+    --card-bg: #1e293b;
+    --border-color: #334155;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background-color: var(--bg-color); color: var(--text-color); transition: 0.3s; line-height: 1.6; }
+
+/* Navigation */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 10%; position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.01); backdrop-filter: blur(10px);
+}
+.logo { font-size: 1.5rem; font-weight: 700; }
+.logo span { color: var(--accent-color); }
+
+.theme-toggle { display: flex; gap: 5px; background: var(--secondary-bg); padding: 5px; border-radius: 30px; }
+.theme-toggle button { background: none; border: none; cursor: pointer; color: var(--text-color); padding: 5px 12px; border-radius: 20px; transition: 0.3s; opacity: 0.5; }
+.theme-toggle button.active { background: var(--accent-color); color: white; opacity: 1; }
+
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { text-decoration: none; color: var(--text-color); font-weight: 500; }
+.highlight-nav { color: var(--accent-color) !important; border-bottom: 2px solid var(--accent-color); }
+
+/* Hero */
+.hero { height: 90vh; display: flex; align-items: center; padding: 0 10%; background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.1), transparent); }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.highlight { color: var(--accent-color); }
+.hero p { color: #64748b; max-width: 600px; margin-bottom: 2rem; font-size: 1.1rem; }
+
+.btn { padding: 0.8rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; transition: 0.3s; cursor: pointer; border: none; }
+.primary { background: var(--accent-color); color: white; }
+.secondary { border: 2px solid var(--accent-color); color: var(--accent-color); margin-left: 1rem; background: transparent; }
+
+/* Sections */
+section { padding: 100px 10%; }
+.section-header { text-align: center; margin-bottom: 50px; }
+
+/* Skills & Projects Grid */
+.skills-container, .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.skill-category, .project-card { background: var(--card-bg); padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); transition: 0.4s; }
+.skill-category:hover, .project-card:hover { transform: translateY(-10px); border-color: var(--accent-color); box-shadow: var(--card-shadow); }
+
+.skill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.skill-item { background: var(--secondary-bg); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; border: 1px solid var(--border-color); }
+
+.project-tags span { font-size: 0.7rem; font-weight: 700; color: var(--accent-color); background: rgba(37, 99, 235, 0.1); padding: 4px 8px; border-radius: 4px; margin-right: 5px; }
+.project-links { margin-top: 1.5rem; display: flex; gap: 15px; }
+.project-links a { color: var(--text-color); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+/* Contact Form */
+.contact-container { max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 16px; border: 1px solid var(--border-color); }
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--secondary-bg); color: var(--text-color); outline: none; }
+.form-group input:focus, .form-group textarea:focus { border-color: var(--accent-color); }
+
+/* Animation Base State */
+section, .hero-content, .project-card, .skill-category { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+section.active, .hero-content.active, .project-card.active, .skill-category.active { opacity: 1; transform: translateY(0); }
+
+footer { padding: 50px 10%; text-align: center; border-top: 1px solid var(--border-color); }
+.social-links { font-size: 1.5rem; margin-bottom: 1rem; }
+.social-links a { color: var(--text-color); margin: 0 10px; }
+
+@media (max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 2.5rem; } }
